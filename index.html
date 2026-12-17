@@ -772,7 +772,7 @@
         }
         VRMUtils.removeUnnecessaryVertices(gltf.scene);
         VRMUtils.removeUnnecessaryJoints(gltf.scene);
-        vrm.scene.rotation.y = Math.PI;
+        VRMUtils.rotateVRM0(vrm);
         if (vrm.lookAt) vrm.lookAt.target = lookTarget;
         scene.add(vrm.scene);
         currentVrm = vrm;
@@ -973,14 +973,14 @@
             head.rotation.y = THREE.MathUtils.lerp(head.rotation.y, lookOffsetY, Math.min(1, delta * 4.0));
             head.rotation.x = THREE.MathUtils.lerp(head.rotation.x, lookOffsetX, Math.min(1, delta * 4.0));
           }
-          if (leftUpperArm) leftUpperArm.rotation.z = 1.15 + Math.sin(elapsed * 2.0) * 0.03;
+          if (leftUpperArm) leftUpperArm.rotation.z = -1.15 - Math.sin(elapsed * 2.0) * 0.03;
 
           if (currentAction === 'wave' && rightUpperArm && rightLowerArm) {
-            rightUpperArm.rotation.z = -2.2;
-            rightLowerArm.rotation.z = -0.4 + Math.sin(elapsed * 10.0) * 0.35;
+            rightUpperArm.rotation.z = -0.32;
+            rightLowerArm.rotation.z = -1.75 + Math.sin(elapsed * 10.0) * 0.35;
           } else if (rightUpperArm && rightLowerArm) {
-            rightUpperArm.rotation.z = currentProp ? -1.05 : -1.15 - Math.sin(elapsed * 2.0) * 0.03;
-            rightLowerArm.rotation.z = currentProp ? -0.35 : 0;
+            rightUpperArm.rotation.z = currentProp ? 1.05 : 1.15 + Math.sin(elapsed * 2.0) * 0.03;
+            rightLowerArm.rotation.z = currentProp ? 0.35 : 0;
           }
         }
 
